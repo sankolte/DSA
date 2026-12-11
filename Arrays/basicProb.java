@@ -6,7 +6,10 @@ Second largest element
 third largest element 
 1796. Second Largest Digit in a String
 Reverse array -> two pointer method 
-Check sorted array
+283. move zero's -> another two pointer     <<<<<<<<****fast-slow pointer pattern >>>>>>>>>
+Check sorted array ( order agnostic wala)
+also follow up some leetcode quis :: 
+
 Linear search
 
 
@@ -14,6 +17,7 @@ Linear search
 
 
 public class basicProb {
+    
 
     // Prob1 >> LARGEST PROB
      int LargestElement(int[]arr){
@@ -236,9 +240,11 @@ class Solution {
 
 
     //PROB5 >> REVERSE THE ARRAY -> TWO POINTER OP 
+ 
+    public int[] ReverseArray(int[] arr3){       // dekho array ko return karna he : toh return type array rakho > this is how we retrun a araay >>
 
-    public int ReverseArray(int[] arr3){
-        int left=arr3[0];
+        
+        int left=0;
         int right = arr3.length-1;
         int temp;
 
@@ -248,9 +254,57 @@ class Solution {
             arr3[left]=arr3[right];
             arr3[right]=temp;
             
+            left++;
+            right --;
+
 
         }
+        return arr3;
     }
+
+
+    // PROB6 >> CHECK WHTHER THE ARRAY IS SORTED : ABB IT CAN BE INCR OR DECR OR ORDER AGNOSTIC ARRAY 
+    
+    boolean isAscending(int[] arr4){
+        if(arr4[0]<arr4[arr4.length-1]){
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    boolean sortedOrNot(int[] arr4){
+        // we will do order agnostic array ka 
+        //pehele see ki order kya ho sakta he okay uske liye booleans fucntion banaya : isAscending
+
+        if(isAscending(arr4)){
+            // yacha arth check karat ahe ki if true asla he statment matlab agar array is ascending good abhi check karo agge ka sorted ka logic 
+            // firslty chekcing for ascsorted he kya 
+           for(int i=0;i<arr4.length-1;i++){
+
+            if(arr4[i]>arr4[i+1]){
+                return false;
+            }
+
+            }
+        }
+        else{
+            for(int i=0;i<arr4.length-1;i++){
+
+            if(arr4[i]<arr4[i+1]){
+                return false;
+            }
+
+            }
+
+        }
+        
+        return true;
+
+        }
+    
 
 
 
