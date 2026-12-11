@@ -8,7 +8,7 @@ third largest element
 Reverse array -> two pointer method 
 283. move zero's -> another two pointer     <<<<<<<<****fast-slow pointer pattern >>>>>>>>>
 Check sorted array ( order agnostic wala)
-also follow up some leetcode quis :: 
+also follow up some leetcode quis :: Monotonic Array : last me kiya cover after main func
 
 Linear search
 
@@ -372,5 +372,64 @@ int secondLargestNum(int[] arr){
 }
 
 
+
+*/
+
+//LeetCode 896 – Monotonic Array  : https://leetcode.com/problems/monotonic-array/
+
+class Solution {
+    public boolean isMonotonic(int[] nums) {
+
+        // Initially assume both directions are possible
+        boolean isIncreasing = true;
+        boolean isDecreasing = true;
+
+        // Traverse and compare adjacent elements
+        for (int i = 0; i < nums.length - 1; i++) {
+
+            // Increasing order is violated
+            if (nums[i] > nums[i + 1]) {
+                isIncreasing = false;
+            }
+
+            // Decreasing order is violated
+            if (nums[i] < nums[i + 1]) {
+                isDecreasing = false;
+            }
+        }
+
+        // If either direction is still valid, return true
+        return isIncreasing || isDecreasing;
+    }
+}
+
+
+/*
+Meaning: An array is monotonic if it is either:
+
+Increasing (non-decreasing)
+
+Decreasing (non-increasing)
+
+Equal elements are allowed.
+
+My Approach
+
+Initially, I thought of using my isAscending() method from Order Agnostic Binary Search to identify the direction using the first and last elements.
+
+But that approach has a loophole.
+
+Example:
+
+[1, 5, 3, 7, 9]
+
+First element is smaller than the last, but the array is not sorted.
+
+So instead of identifying the direction first, we can maintain two boolean variables:
+
+boolean isIncreasing = true;
+boolean isDecreasing = true;
+
+Traverse the array and eliminate whichever direction gets violated.
 
 */
